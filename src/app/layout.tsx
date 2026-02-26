@@ -1,6 +1,5 @@
 import type { Metadata } from "next"
 import { Inter } from "next/font/google"
-import Script from "next/script"
 
 import { Sidebar } from "@/components/sidebar"
 import { RecentsProvider } from "@/components/recents-context"
@@ -16,7 +15,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body className={`${inter.className} antialiased`}>
-        <Script src="https://mcp.figma.com/mcp/html-to-design/capture.js" strategy="beforeInteractive" />
         <RecentsProvider>
           <div className="flex h-screen overflow-hidden">
             <Sidebar />

@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
       { hostname: "t2.gstatic.com" },
     ],
   },
+  devIndicators: false,
 }
 
 export default nextConfig;

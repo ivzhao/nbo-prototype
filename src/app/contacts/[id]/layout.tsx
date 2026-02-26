@@ -88,9 +88,9 @@ export default function PersonDetailLayout({
       </div>
 
       {/* Right panel */}
-      <div className="flex w-[360px] flex-shrink-0 flex-col border-l bg-background">
+      <div className="flex w-[360px] flex-shrink-0 flex-col border-l" style={{ backgroundColor: "#f9f8f7" }}>
         {/* Blank spacer */}
-        <div className="h-[48px] flex-shrink-0 border-b" />
+        <div className="h-[48px] flex-shrink-0 border-b" style={{ backgroundColor: "#f9f8f7" }} />
 
         {/* Scrollable content */}
         {person ? (
