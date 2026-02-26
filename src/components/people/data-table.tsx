@@ -15,6 +15,7 @@ import {
   useReactTable,
 } from "@tanstack/react-table"
 import { useEffect, useMemo, useState } from "react"
+import { useRouter } from "next/navigation"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 
 import {
@@ -50,6 +51,7 @@ type DataTableProps = {
 }
 
 export function DataTable({ columns, data }: DataTableProps) {
+  const router = useRouter()
   const [sorting, setSorting] = useState<SortingState>([{ id: "priorityRank", desc: false }])
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([])
   const [globalFilter, setGlobalFilter] = useState("")
@@ -141,7 +143,11 @@ export function DataTable({ columns, data }: DataTableProps) {
           <TableBody>
             {table.getRowModel().rows.length ? (
               table.getRowModel().rows.map((row) => (
-                <TableRow key={row.id} className="group/row">
+                <TableRow
+                  key={row.id}
+                  className="group/row cursor-pointer hover:bg-muted/50"
+                  onClick={() => router.push(`/contacts/${row.original.id}`)}
+                >
                   {row.getVisibleCells().map((cell) => (
                     <TableCell key={cell.id}>
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}
