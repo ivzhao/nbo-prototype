@@ -12,22 +12,25 @@ import { SAMPLE_DIGESTS } from "./sample"
 // database or object store (S3, KV) when you deploy. Reads fall back to bundled
 // sample data so the UI always has something to show.
 
-const DATA_DIR = path.join(process.cwd(), "data", "podcast-digests")
+// Override with PODCAST_DATA_DIR (used by tests to stay hermetic).
+function dataDir(): string {
+  return process.env.PODCAST_DATA_DIR ?? path.join(process.cwd(), "data", "podcast-digests")
+}
 
 async function ensureDir(): Promise<void> {
-  await fs.mkdir(DATA_DIR, { recursive: true })
+  await fs.mkdir(dataDir(), { recursive: true })
 }
 
 export async function saveDigest(digest: DailyDigest): Promise<void> {
   await ensureDir()
-  const file = path.join(DATA_DIR, `${digest.date}.json`)
+  const file = path.join(dataDir(), `${digest.date}.json`)
   await fs.writeFile(file, JSON.stringify(digest, null, 2), "utf8")
 }
 
 async function readStoredDigests(): Promise<DailyDigest[]> {
   let files: string[]
   try {
-    files = await fs.readdir(DATA_DIR)
+    files = await fs.readdir(dataDir())
   } catch {
     return []
   }
@@ -35,7 +38,7 @@ async function readStoredDigests(): Promise<DailyDigest[]> {
   for (const name of files) {
     if (!name.endsWith(".json")) continue
     try {
-      const raw = await fs.readFile(path.join(DATA_DIR, name), "utf8")
+      const raw = await fs.readFile(path.join(dataDir(), name), "utf8")
       digests.push(JSON.parse(raw) as DailyDigest)
     } catch {
       // skip unreadable/corrupt files
