@@ -9,6 +9,7 @@ import {
   CalendarDays,
   ChevronsLeft,
   ChevronsRight,
+  Headphones,
   LayoutGrid,
   House,
   Inbox,
@@ -211,6 +212,7 @@ export function Sidebar() {
           {/* Resources */}
           <SectionLabel label="Resources" />
           <div className="flex flex-col">
+            <NavItem href="/podcasts" icon={<Headphones className="h-4 w-4" />} label="Podcast Digest" active={is("/podcasts")} />
             <NavItem href="/tasks" icon={<SquareCheckBig className="h-4 w-4" />} label="Tasks" active={is("/tasks")} />
             <NavItem href="/meetings" icon={<CalendarDays className="h-4 w-4" />} label="Meetings" active={is("/meetings")} />
           </div>
@@ -243,6 +245,7 @@ export function Sidebar() {
             { href: "/opportunities", icon: <Briefcase className="h-4 w-4" />,  active: is("/opportunities") },
             { href: "/workspaces",    icon: <LayoutGrid className="h-4 w-4" />, active: is("/workspaces") },
             { href: "/contacts",      icon: <UserRound className="h-4 w-4" />,  active: is("/contacts") },
+            { href: "/podcasts", icon: <Headphones className="h-4 w-4" />, active: is("/podcasts") },
             { href: "/tasks", icon: <SquareCheckBig className="h-4 w-4" />, active: is("/tasks") },
             { href: "/meetings", icon: <CalendarDays className="h-4 w-4" />, active: is("/meetings") },
           ].map(({ href, icon, active }) => (
